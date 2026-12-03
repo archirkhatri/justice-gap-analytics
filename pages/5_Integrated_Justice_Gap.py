@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 from utils.data_loader import load_integrated_data
@@ -132,6 +133,74 @@ def render_page():
             'prs_occupancy_rate_pct', 'prs_undertrial_share_pct', 'prs_undertrial_gt_5years_pct'
         ]
         st.dataframe(df[matrix_cols].sort_values(by='crt_stock_to_flow_years_derived', ascending=False), use_container_width=True)
+
+    # =========================================================================
+    # Composite Justice Gap Index: Research Visualizations
+    # =========================================================================
+    st.divider()
+    st.header("Composite Justice Gap Index: Research Visualizations")
+    st.markdown(
+        "The charts below present exploratory research findings from the 7-indicator composite index "
+        "combining Police (2023), Court (2023), and Prison (2024) metrics across all 36 Indian States and Union Territories."
+    )
+
+    img_dir = os.path.join("assets", "images")
+
+    # 1. Overall Composite Justice Gap Index Rankings
+    st.subheader("1. Overall Composite Justice Gap Index Rankings")
+    st.markdown(
+        "Ranks all 36 States and Union Territories on a dimension-balanced composite scale from 0 (lowest gap) "
+        "to 100 (highest gap). Manipur (77.9), Bihar (61.5), and Meghalaya (60.4) record the highest systemic "
+        "justice gaps, while Kerala (25.6), Gujarat (28.1), and Assam (28.3) record the lowest."
+    )
+    img1_path = os.path.join(img_dir, "justice_gap_composite_index_rankings.png")
+    if os.path.exists(img1_path):
+        st.image(
+            img1_path,
+            caption="Source: NCRB CII 2023 (Police/Court) & PSI 2024 (Prisons) | Research-created exploratory measure.",
+            use_container_width=True,
+        )
+    else:
+        st.warning(f"Image not found: {img1_path}")
+
+    st.markdown("---")
+
+    # 2. Sensitivity Analysis: Stability Across Weighting Methodologies
+    st.subheader("2. Sensitivity Analysis: Stability Across Weighting Methodologies")
+    st.markdown(
+        "Tests how sensitive state rankings are to the choice of weighting method by comparing the baseline "
+        "Dimension-Balanced scheme against Equal Weighting (Spearman ρ = 0.98), Entropy Weighting (ρ = 0.95), "
+        "and PCA Weighting (ρ = 0.85). Points closer to the dashed 1:1 line indicate higher rank stability."
+    )
+    img2_path = os.path.join(img_dir, "justice_gap_sensitivity_analysis.png")
+    if os.path.exists(img2_path):
+        st.image(
+            img2_path,
+            caption="Source: Sensitivity analysis of integrated 7-indicator dataset (N = 36 States/UTs).",
+            use_container_width=True,
+        )
+    else:
+        st.warning(f"Image not found: {img2_path}")
+
+    st.markdown("---")
+
+    # 3. State-wise Police, Court and Prison Bottlenecks
+    st.subheader("3. State-wise Police, Court and Prison Bottlenecks")
+    st.markdown(
+        "Breaks down the composite score into Police, Court, and Prison sub-indices (0–100) for the top 10 "
+        "States and Union Territories with the highest Justice Gap scores. This highlights how the primary "
+        "institutional bottleneck differs across states—for example, Bihar is heavily court-driven, whereas "
+        "Delhi, Jammu & Kashmir, and Maharashtra are predominantly prison-driven."
+    )
+    img3_path = os.path.join(img_dir, "justice_gap_pillar_breakdown.png")
+    if os.path.exists(img3_path):
+        st.image(
+            img3_path,
+            caption="Source: Integrated NCRB (2023) and PSI (2024) Data | Research-created measure.",
+            use_container_width=True,
+        )
+    else:
+        st.warning(f"Image not found: {img3_path}")
 
 if __name__ == "__main__":
     render_page()
